@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>قيمنا الرقمية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background: linear-gradient(135deg,#ffd6e0,#cdb4db,#a2d2ff);
+    direction:rtl;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.screen{
+    display:none;
+    padding:40px;
+    animation:fadeIn 0.7s ease-in-out;
+}
+
+.active{
+    display:block;
+}
+
+.card{
+    background:white;
+    max-width:600px;
+    margin:30px auto;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#b5179e;
+    font-size:32px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:20px;
+    font-size:18px;
+    cursor:pointer;
+    background:#ffafcc;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffc8dd;
+    transform:scale(1.03);
+}
+
+.next{
+    background:#9d4edd;
+    color:white;
+}
+
+.scoreBox{
+    font-size:18px;
+    color:#6a0572;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div class="screen active" id="startScreen">
+<div class="card">
+<h1>🌸 قيمنا الرقمية 🌸</h1>
+<p>مشروع رقمي تفاعلي يعلّم الطالبات القيم الوطنية والأخلاقية من خلال قصص يومية بأسلوب حديث ومبتكر. ✨</p>
+<button onclick="startGame()">ابدئي الرحلة 💗</button>
+</div>
+</div>
+
+<!-- شاشة القصص -->
+<div class="screen" id="gameScreen">
+<div class="card">
+<h1>مرحبًا 💕</h1>
+<div class="scoreBox" id="scoreBox"></div>
+<p id="story"></p>
+<div id="choices"></div>
+<p id="message"></p>
+<button class="next" onclick="nextStory()">التالي ✨</button>
+</div>
+</div>
+
+<!-- شاشة النهاية -->
+<div class="screen" id="endScreen">
+<div class="card">
+<h1>🎉 انتهت الرحلة 🎉</h1>
+<p id="finalScore"></p>
+<p>
+عمل الطالبة ريمانا فؤاد الحربي<br>
+الصف: 9/2
+</p>
+<p>
+</p>
+</div>
+</div>
+
+<script>
+let index=0;
+let score=0;
+
+const stories=[
+{
+text:"لاحظتِ طالبة جديدة في المدرسة تبدو خجولة، ماذا تفعلين؟",
+choices:[
+{t:"أتجاهلها", ok:false},
+{t:"أرحب بها وأساعدها", ok:true},
+{t:"أضحك مع صديقاتي", ok:false}
+],
+value:"الاحترام"
+},
+{
+text:"وجدتِ بطاقة طالبة في الممر، ماذا تختارين؟",
+choices:[
+{t:"أحتفظ بها", ok:false},
+{t:"أسلمها للإدارة", ok:true},
+{t:"أتركها مكانها", ok:false}
+],
+value:"الأمانة"
+},
+{
+text:"أقيمت فعالية وطنية في المدرسة، ماذا تفعلين؟",
+choices:[
+{t:"لا أشارك", ok:false},
+{t:"أشارك بحماس وفخر", ok:true},
+{t:"أنتقد فقط", ok:false}
+],
+value:"حب الوطن"
+}
+];
+
+function startGame(){
+switchScreen("gameScreen");
+loadStory();
+}
+
+function loadStory(){
+document.getElementById("message").innerHTML="";
+document.getElementById("scoreBox").innerHTML="نقاطك: "+score;
+document.getElementById("story").innerHTML=stories[index].text;
+
+let box=document.getElementById("choices");
+box.innerHTML="";
+
+stories[index].choices.forEach(c=>{
+let btn=document.createElement("button");
+btn.innerHTML=c.t;
+btn.onclick=()=>choose(c.ok);
+box.appendChild(btn);
+});
+}
+
+function choose(ok){
+if(ok){
+score++;
+document.getElementById("message").innerHTML="اختيار رائع 💖 يعكس قيمة "+stories[index].value;
+}else{
+document.getElementById("message").innerHTML="فكري بطريقة أجمل 🌸";
+}
+}
+
+function nextStory(){
+index++;
+if(index<stories.length){
+loadStory();
+}else{
+document.getElementById("finalScore").innerHTML=
+"حصلتِ على "+score+" من "+stories.length+" 🌟";
+switchScreen("endScreen");
+}
+}
+
+function switchScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
